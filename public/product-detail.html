@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - DIY Kit Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 style="color: #FF6B35;">DIY Kits</h2>
+            <div>
+                <a href="/">Home</a>
+                <a href="/products.html">Products</a>
+                <a href="/cart.html">Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-main">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <img id="main-image" src="" alt="Product" class="main-image">
+                    <div class="thumbnail-gallery">
+                        <img src="" class="thumbnail active" onclick="changeImage(0)">
+                        <img src="" class="thumbnail" onclick="changeImage(1)">
+                        <img src="" class="thumbnail" onclick="changeImage(2)">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-main">
+                    <h1 id="product-title">Loading...</h1>
+                    <div class="product-price-large" id="product-price">₹0</div>
+                    <div class="stock-status" id="stock-status">In Stock</div>
+                    
+                    <!-- Quantity Selector -->
+                    <div class="quantity-section">
+                        <label>Quantity:</label>
+                        <div class="quantity-controls">
+                            <button onclick="updateQuantity(-1)">-</button>
+                            <input type="number" id="quantity" value="1" min="1">
+                            <button onclick="updateQuantity(1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <button class="add-to-cart-large" onclick="addToCartFromDetail()">
+                        🛒 Add to Cart
+                    </button>
+
+                    <!-- Features -->
+                    <div class="product-features">
+                        <h3>✨ What's Included:</h3>
+                        <ul id="features-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+                <h2>Customer Reviews</h2>
+                <div class="review-item">
+                    <div class="review-header">
+                        <span class="review-stars">★★★★★</span>
+                        <span>John D. - 2 days ago</span>
+                    </div>
+                    <p>"Perfect Arduino kit for beginners! Everything worked great."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

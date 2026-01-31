@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - DIY Kit Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+        .login-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .logo {
+            color: #FF6B35;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        .login-form h2 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #FF6B35;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.3s;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+        .signup-link {
+            margin-top: 1.5rem;
+            color: #666;
+        }
+        .signup-link a {
+            color: #FF6B35;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .demo-btn {
+            background: #28a745;
+            margin-top: 1rem;
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">DIY Kits</div>
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <h2>🔐 Welcome Back</h2>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="john@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="login-btn">Login</button>
+            
+            <div style="margin-top: 1rem; color: #666;">
+                <small>Demo: john@example.com / password123</small>
+            </div>
+            
+            <a href="/" class="demo-btn">👤 Skip Login (Demo)</a>
+        </form>
+        
+        <div class="signup-link">
+            Don't have an account? <a href="/signup.html">Sign up</a>
+        </div>
+    </div>
+
+    <script>
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Demo users
+            const demoUsers = {
+                'john@example.com': 'password123',
+                'demo@kitstore.com': 'demo123'
+            };
+            
+            if (demoUsers[email] && demoUsers[email] === password) {
+                // Login successful
+                localStorage.setItem('userToken', 'fake-jwt-token-' + Date.now());
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                // Show success and redirect
+                alert('✅ Login successful! Welcome back!');
+                window.location.href = '/';
+            } else {
+                alert('❌ Invalid email or password');
+            }
+        }
+    </script>
+</body>
+</html>

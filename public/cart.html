@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - DIY Kit Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 style="color: #FF6B35;">DIY Kits</h2>
+            <div>
+                <a href="/">← Continue Shopping</a>
+                <a href="/checkout.html" id="checkout-btn" style="display:none;">Checkout →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-header">
+                <h1>🛒 Shopping Cart</h1>
+                <span id="cart-items-count">0 items</span>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart">
+                    <h2>Your cart is empty</h2>
+                    <p>Add some DIY kits to get started!</p>
+                    <a href="/products.html" class="cta-button">Browse Kits</a>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <div class="summary-section">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">FREE</span>
+                    </div>
+                    <div class="summary-row highlight">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                    <div class="free-shipping-note">
+                        ✅ Free shipping on orders above ₹500
+                    </div>
+                </div>
+                <button class="checkout-button" id="checkout-button" onclick="goToCheckout()" style="display:none;">
+                    Proceed to Checkout ₹<span id="total-checkout">0</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

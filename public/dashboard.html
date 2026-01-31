@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - DIY Kit Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 style="color: #FF6B35;">DIY Kits</h2>
+            <div>
+                <a href="/products.html">Shop</a>
+                <a href="/cart.html">Cart (<span id="cart-count">0</span>)</a>
+                <a href="/" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Profile Section -->
+      <div class="profile-info">
+    <h1 id="userName">John Doe</h1>
+    
+    <!-- 🔥 SUBTITLE YAHAN ADD ✅ -->
+    <p class="dashboard-subtitle" style="font-size: 1.1rem; color: rgba(255,255,255,0.85); margin: 0.5rem 0; font-weight: 500;">
+        ⭐ Premium Member | 50+ Orders | VIP Customer
+    </p>
+    
+    <p id="userEmail">john@example.com</p>
+    <p style="margin-top: 0.5rem; opacity: 0.8; font-size: 0.95rem;">Member since January 2026</p>
+</div>
+
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">₹5,299</div>
+                        <div class="stat-label">Total Spent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Delivered</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="container">
+                <div class="actions-grid">
+                    <a href="/products.html" class="action-card">
+                        <div class="action-icon">🛒</div>
+                        <h3>Continue Shopping</h3>
+                    </a>
+                    <a href="#wishlist" class="action-card">
+                        <div class="action-icon">❤️</div>
+                        <h3>My Wishlist</h3>
+                        <span class="badge">3</span>
+                    </a>
+                    <a href="#track" class="action-card">
+                        <div class="action-icon">📦</div>
+                        <h3>Track Orders</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Orders -->
+        <section class="orders-section">
+            <div class="container">
+                <h2>Recent Orders</h2>
+                <div class="orders-grid">
+                    <!-- Order 1 -->
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">#ORD-00123</span>
+                            <span class="order-status pending">Pending</span>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item-mini">
+                                <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6e94?w=50" alt="">
+                                <span>Arduino Kit</span>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <span class="order-date">Jan 15, 2026</span>
+                            <span class="order-amount">₹1,299</span>
+                            <button class="track-btn">Track Order</button>
+                        </div>
+                    </div>
+
+                    <!-- Order 2 -->
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">#ORD-00122</span>
+                            <span class="order-status delivered">Delivered</span>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item-mini">
+                                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=50" alt="">
+                                <span>Craft Kit ×2</span>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <span class="order-date">Jan 12, 2026</span>
+                            <span class="order-amount">₹998</span>
+                            <button class="track-btn">Order Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishlist -->
+        <section class="wishlist-section" id="wishlist">
+            <div class="container">
+                <h2>My Wishlist ❤️</h2>
+                <div class="products-grid">
+                    <div class="product-card wishlist-item">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=300" class="product-image">
+                        <div class="product-info">
+                            <h3>Science Experiment Kit</h3>
+                            <div class="product-price">₹799</div>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Update cart count on dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

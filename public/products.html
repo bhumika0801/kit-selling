@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - DIY Kit Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>DIY Kits</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/products.html">Products</a>
+            <a href="/cart.html">Cart (<span id="cart-count">0</span>)</a>
+            <a href="/dashboard.html">Account</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="products-grid" id="productsGrid">
+            <div style="text-align:center; padding:100px;">
+                Loading products from MongoDB...
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        async function loadProducts() {
+            const products = await fetchProducts();
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.image}" class="product-image" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <div class="product-price">₹${p.price}</div>
+                    <button class="add-to-cart" onclick="addToCart('${p.id}')">
+                        🛒 Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+        loadProducts();
+    </script>
+</body>
+</html>
